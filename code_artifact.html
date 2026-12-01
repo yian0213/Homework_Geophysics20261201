@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跨界與 AI 賦能 | 演講紀錄與心得</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        tech: ['"Orbitron"', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#060B19',
+                            card: '#0D152B',
+                            cyan: '#00F0FF',
+                            purple: '#8A2BE2',
+                            pink: '#FF007F'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #060B19;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+        /* 科技感網格背景 */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+        }
+        /* 霓虹發光效果 */
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+        }
+        .glow-cyan-hover:hover {
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+            border-color: #00F0FF;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, #00F0FF, #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* 玻璃擬態卡片 */
+        .glass-card {
+            background: rgba(13, 21, 43, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+        /* 進度條動畫 */
+        .bar-fill {
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* 隱藏捲軸但保留功能 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060B19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F0FF;
+        }
+    </style>
+</head>
+<body class="bg-grid min-h-screen relative selection:bg-cyan-500 selection:text-slate-900">
+
+    <!-- 頂部導覽列 -->
+    <nav class="fixed top-0 w-full z-50 glass-card border-b border-cyan-500/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span class="font-tech font-bold text-lg tracking-wider text-cyan-400">GEO // AI.LOG</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#reflection" class="text-slate-300 hover:text-cyan-400 transition">個人心得</a>
+                    <a href="#journey" class="text-slate-300 hover:text-cyan-400 transition">跨界軌跡</a>
+                    <a href="#interactive-poll" class="text-slate-300 hover:text-cyan-400 transition">痛點實測</a>
+                    <a href="#ai-era" class="text-slate-300 hover:text-cyan-400 transition">AI 賦能與心法</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 區塊 -->
+    <header class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center relative">
+        <div class="inline-block px-4 py-1.5 mb-6 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-tech tracking-widest uppercase">
+            Lecture Notes & Personal Insights // 2026
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-6 leading-tight">
+            不變的底層專業，<br>
+            <span class="text-gradient">AI 時代的無限跨界可能</span>
+        </h1>
+        <p class="max-w-2xl mx-auto text-slate-400 text-lg sm:text-xl leading-relaxed mb-10">
+            從地球環境科學出發，橫跨氣象觀測、共享租車大數據到智慧物流演算法。探索資料科學家如何運用空間思維與 AI 工具，打破科系框架，創造職涯新價值。
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#reflection" class="px-8 py-3.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition shadow-lg shadow-cyan-500/25">
+                閱讀演講心得
+            </a>
+            <a href="#interactive-poll" class="px-8 py-3.5 rounded-lg glass-card hover:border-cyan-400 text-cyan-300 font-bold transition">
+                參與互動體驗 ↓
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28 pb-24">
+
+        <!-- 區塊一：個人演講心得 -->
+        <section id="reflection" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="font-tech text-cyan-400 text-xl font-bold">01.</span>
+                <h2 class="text-3xl font-bold text-white">演講核心心得與啟發</h2>
+                <div class="h-px bg-gradient-to-r from-cyan-500/50 to-transparent flex-grow ml-4"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 sm:p-10 glow-cyan relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
+                
+                <div class="relative z-10 space-y-6 text-slate-300 text-lg leading-relaxed">
+                    <p class="border-l-4 border-cyan-400 pl-4 text-xl font-medium text-white">
+                        「大學學的專業並不代表以後實際的出路，也許是個能好好培養自己的地方，可以用學習到的技能去運用在工作上去創造自己的價值。」
+                    </p>
+                    <p>
+                        聽完這場演講，我對未來的職涯規劃有了全新的視角。過去總認為科系會限制未來的發展方向，但講者用親身經歷證明了：<strong class="text-cyan-300">只要掌握核心的底層邏輯（如資料處理與空間分析），就能在不同產業的戰場上解決問題。</strong>
+                    </p>
+                    <p>
+                        此外，演講中也深入剖析了近期 AI 對於各個產業的發展與幫助，以及在導入 AI 時必須注意的關鍵（例如建立可控的工作流、人類的最終審查與紀錄留痕）。最讓我感到意外且新奇的是，<strong class="text-purple-300">原來連「共享租車公司」都需要大量運用到空間數據與 AI 需求預測</strong>，透過車輛軌跡來解決跨年或大型賽事的調度難題！這些真實的商業案例，讓我深刻體會到科技落地的魅力，也看見了未來的無限可能。
+                    </p>
+                </div>
+
+                <!-- 三大關鍵收穫標籤 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-8 border-t border-slate-800">
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <div class="text-cyan-400 font-bold mb-1">💡 打破科系框架</div>
+                        <div class="text-sm text-slate-400">學校是培養基礎技能的基地，核心能力可跨界遷移。</div>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <div class="text-purple-400 font-bold mb-1">🚗 意想不到的 AI 場景</div>
+                        <div class="text-sm text-slate-400">從共享租車熱點預測到智慧倉儲路徑最佳化，處處皆數據。</div>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <div class="text-pink-400 font-bold mb-1">🧭 駕馭 AI 的心法</div>
+                        <div class="text-sm text-slate-400">AI 是強大助手，但「精準提問、流程控管與留痕」才是關鍵。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊二：互動式職涯與三大階段切換 -->
+        <section id="journey" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="font-tech text-cyan-400 text-xl font-bold">02.</span>
+                <h2 class="text-3xl font-bold text-white">不變的底層，不同的期待</h2>
+                <div class="h-px bg-gradient-to-r from-cyan-500/50 to-transparent flex-grow ml-4"></div>
+            </div>
+            <p class="text-slate-400 mb-8">
+                講者帶著 <span class="text-cyan-400 font-bold">GPS（定位）、GIS（地理資訊）、RS（遙測）</span> 三大核心技能，走過三個截然不同的舞台。點擊下方按鈕，探索不同階段的「客戶靈魂拷問」與工作模式！
+            </p>
+
+            <!-- 互動切換按鈕 -->
+            <div class="flex flex-wrap gap-3 mb-6" id="stage-tabs">
+                <button onclick="switchStage('academic')" id="tab-academic" class="stage-btn active px-6 py-3 rounded-xl font-bold text-sm transition border border-cyan-400 bg-cyan-500/20 text-cyan-300">
+                    🎓 階段一：學術研究期
+                </button>
+                <button onclick="switchStage('gov')" id="tab-gov" class="stage-btn px-6 py-3 rounded-xl font-bold text-sm transition border border-slate-700 bg-slate-900/60 text-slate-400 hover:text-white">
+                    🏛️ 階段二：政府專案期
+                </button>
+                <button onclick="switchStage('biz')" id="tab-biz" class="stage-btn px-6 py-3 rounded-xl font-bold text-sm transition border border-slate-700 bg-slate-900/60 text-slate-400 hover:text-white">
+                    💼 階段三：商業應用期
+                </button>
+            </div>
+
+            <!-- 動態顯示內容區 -->
+            <div id="stage-content" class="glass-card rounded-2xl p-8 border border-cyan-500/30 transition-all duration-300">
+                <!-- 由 JS 動態渲染 -->
+            </div>
+
+            <!-- 產業案例亮點卡片 (租車與物流) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                <div class="glass-card p-6 rounded-2xl glow-cyan-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 text-xs font-bold rounded-full bg-cyan-500/20 text-cyan-300">商業案例 01 // 共享移動</span>
+                        <span class="font-tech text-slate-500 text-sm">iRent 和雲行動</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">🚗 共享租車的時空數據魔法</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        每一次租借、還車與行駛軌跡都是珍貴的空間資料。數據分析師透過挖掘熱點，解決<strong>跨年、大型體育賽事</strong>時的車輛高度集中問題，並建立<strong>需求預測模型</strong>，讓車輛調度更聰明、提升使用率。
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl glow-cyan-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 text-xs font-bold rounded-full bg-purple-500/20 text-purple-300">商業案例 02 // 智慧供應鏈</span>
+                        <span class="font-tech text-slate-500 text-sm">ALP 永聯物流開發</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">📦 自動化倉儲與配送路徑最佳化</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        在充滿無人搬運車與自動化設備的現代倉庫背後，需要精密的演算法支撐。資料科學家針對貨物出庫後的配送，設計<strong>限制條件與路徑最佳化模型</strong>，每季動態調整路線，為零售與電商客戶大幅節省運輸成本。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊三：互動投票 - 資料人的時間黑洞 -->
+        <section id="interactive-poll" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="font-tech text-cyan-400 text-xl font-bold">03.</span>
+                <h2 class="text-3xl font-bold text-white">互動實測：工作中最花時間的是？</h2>
+                <div class="h-px bg-gradient-to-r from-cyan-500/50 to-transparent flex-grow ml-4"></div>
+            </div>
+            <p class="text-slate-400 mb-8">
+                講者在演講中提出了一個互動問題：在資料科學家的日常五項任務中，你覺得哪一項最耗費時間？點擊下方選項進行投票，看看講者的真實答案！
+            </p>
+
+            <div class="glass-card rounded-2xl p-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8" id="poll-options">
+                    <button onclick="votePoll(0)" class="poll-btn p-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:border-cyan-400 text-left transition group">
+                        <div class="text-2xl mb-2">🗣️</div>
+                        <div class="font-bold text-white group-hover:text-cyan-300">1. 接需求</div>
+                        <div class="text-xs text-slate-400 mt-1">與跨領域夥伴溝通問題</div>
+                    </button>
+                    <button onclick="votePoll(1)" class="poll-btn p-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:border-cyan-400 text-left transition group">
+                        <div class="text-2xl mb-2">🧹</div>
+                        <div class="font-bold text-white group-hover:text-cyan-300">2. 清洗資料</div>
+                        <div class="text-xs text-slate-400 mt-1">處理缺失值與異常格式</div>
+                    </button>
+                    <button onclick="votePoll(2)" class="poll-btn p-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:border-cyan-400 text-left transition group">
+                        <div class="text-2xl mb-2">⚙️</div>
+                        <div class="font-bold text-white group-hover:text-cyan-300">3. 看排程</div>
+                        <div class="text-xs text-slate-400 mt-1">監控自動化工具是否正常</div>
+                    </button>
+                    <button onclick="votePoll(3)" class="poll-btn p-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:border-cyan-400 text-left transition group">
+                        <div class="text-2xl mb-2">💻</div>
+                        <div class="font-bold text-white group-hover:text-cyan-300">4. 寫程式</div>
+                        <div class="text-xs text-slate-400 mt-1">建立模型與演算法開發</div>
+                    </button>
+                    <button onclick="votePoll(4)" class="poll-btn p-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:border-cyan-400 text-left transition group">
+                        <div class="text-2xl mb-2">📊</div>
+                        <div class="font-bold text-white group-hover:text-cyan-300">5. 畫圖表</div>
+                        <div class="text-xs text-slate-400 mt-1">將分析結果視覺化呈現</div>
+                    </button>
+                </div>
+
+                <!-- 投票結果揭曉區 (預設隱藏) -->
+                <div id="poll-result" class="hidden border-t border-slate-800 pt-6 animate-fade-in">
+                    <div class="bg-cyan-950/40 border border-cyan-500/30 rounded-xl p-6 mb-6">
+                        <h4 class="text-lg font-bold text-cyan-300 mb-2">🎯 講者揭密：真正的時間黑洞是「清洗資料」與「接需求」！</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            大家通常都知道「清洗資料」很花時間，但講者特別強調：<strong>「接需求」往往才是最耗時且關鍵的！</strong>因為不同領域的人對問題的想像不同，若沒有透過來回溝通對齊認知、精準定義問題，做出來的模型再厲害也可能完全無法使用。
+                        </p>
+                    </div>
+                    <div class="space-y-3" id="poll-bars">
+                        <!-- 動態進度條 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊四：AI 時代的角色重塑與實戰心法 -->
+        <section id="ai-era" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="font-tech text-cyan-400 text-xl font-bold">04.</span>
+                <h2 class="text-3xl font-bold text-white">AI 來了，是明燈還是迷霧？</h2>
+                <div class="h-px bg-gradient-to-r from-cyan-500/50 to-transparent flex-grow ml-4"></div>
+            </div>
+            <p class="text-slate-400 mb-8">
+                大型語言模型把觸手伸進了各種工具，讓「一個人變成一個團隊」。點擊下方不同的 AI 工具模組，查看它們如何重塑現代工作流！
+            </p>
+
+            <!-- 互動式 AI 工具矩陣 -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10">
+                <div onclick="showToolInfo('notion')" class="tool-card cursor-pointer glass-card p-5 rounded-xl text-center glow-cyan-hover border-cyan-400 bg-cyan-950/20">
+                    <div class="font-tech font-bold text-lg text-white mb-1">Notion</div>
+                    <div class="text-xs text-cyan-400">專案管理 & 知識庫</div>
+                </div>
+                <div onclick="showToolInfo('figma')" class="tool-card cursor-pointer glass-card p-5 rounded-xl text-center glow-cyan-hover">
+                    <div class="font-tech font-bold text-lg text-white mb-1">Figma</div>
+                    <div class="text-xs text-purple-400">UI/UX 介面設計</div>
+                </div>
+                <div onclick="showToolInfo('gamma')" class="tool-card cursor-pointer glass-card p-5 rounded-xl text-center glow-cyan-hover">
+                    <div class="font-tech font-bold text-lg text-white mb-1">Gamma / Canva</div>
+                    <div class="text-xs text-pink-400">視覺設計 & 簡報</div>
+                </div>
+                <div onclick="showToolInfo('claude')" class="tool-card cursor-pointer glass-card p-5 rounded-xl text-center glow-cyan-hover">
+                    <div class="font-tech font-bold text-lg text-white mb-1">Claude / Codex</div>
+                    <div class="text-xs text-emerald-400">程式開發 & 邏輯審查</div>
+                </div>
+                <div onclick="showToolInfo('gemini')" class="tool-card cursor-pointer glass-card p-5 rounded-xl text-center glow-cyan-hover">
+                    <div class="font-tech font-bold text-lg text-white mb-1">Gemini</div>
+                    <div class="text-xs text-amber-400">疑難雜症 & 靈感發想</div>
+                </div>
+            </div>
+
+            <!-- 工具細節顯示框 -->
+            <div id="tool-detail-box" class="glass-card rounded-xl p-6 mb-10 border-l-4 border-cyan-400">
+                <h4 id="tool-title" class="text-lg font-bold text-white mb-1">Notion — 打造專案進度與知識庫</h4>
+                <p id="tool-desc" class="text-slate-300 text-sm">在 AI 協作流程中，用於記錄提案發想、追蹤專案目前走到哪一步，並將每次的經驗沉澱為可重複使用的知識庫。</p>
+            </div>
+
+            <!-- 駕馭 AI 的三大黃金法則 (手風琴互動) -->
+            <h3 class="text-xl font-bold text-white mb-4">🛡️ 講者實戰經驗：在專題與工作中使用 AI 的注意事項</h3>
+            <div class="space-y-4">
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button onclick="toggleAccordion('acc-1')" class="w-full px-6 py-4 text-left flex justify-between items-center font-bold text-white hover:text-cyan-300 transition">
+                        <span>法則 01：建立「有規則、可控」的作業流程 (SOP)</span>
+                        <span id="icon-acc-1" class="font-tech text-cyan-400 text-xl">+</span>
+                    </button>
+                    <div id="acc-1" class="hidden px-6 pb-5 text-slate-400 text-sm leading-relaxed border-t border-slate-800/60 pt-3">
+                        講者分享自己即使沒有前端開發經驗，也能透過 AI 獨立完成 GIS 系統的 UI/UX 與前端開發。秘訣在於<strong>先與 AI 溝通目標與規則</strong>：把你的疑慮寫進討論中，制定「提案 → 開發 → 驗證」的標準流程，讓產出結果保持在可控範圍內。
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button onclick="toggleAccordion('acc-2')" class="w-full px-6 py-4 text-left flex justify-between items-center font-bold text-white hover:text-cyan-300 transition">
+                        <span>法則 02：人類必須擔任最終的「品質審查者」</span>
+                        <span id="icon-acc-2" class="font-tech text-cyan-400 text-xl">+</span>
+                    </button>
+                    <div id="acc-2" class="hidden px-6 pb-5 text-slate-400 text-sm leading-relaxed border-t border-slate-800/60 pt-3">
+                        你可以讓 AI 幫你規劃長達兩三個月的專案工作手冊，甚至讓它告訴你下一步該做什麼。但當系統開發完成後，<strong>你必須親自打開系統進行體驗與審查</strong>，確認邏輯是否合理、是否符合最初的需求，不能盲目全盤接收 AI 的輸出。
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button onclick="toggleAccordion('acc-3')" class="w-full px-6 py-4 text-left flex justify-between items-center font-bold text-white hover:text-cyan-300 transition">
+                        <span>法則 03：最關鍵的一步——「留痕」（紀錄）</span>
+                        <span id="icon-acc-3" class="font-tech text-cyan-400 text-xl">+</span>
+                    </button>
+                    <div id="acc-3" class="hidden px-6 pb-5 text-slate-400 text-sm leading-relaxed border-t border-slate-800/60 pt-3">
+                        AI 可以瞬間給你答案，但這些答案若沒有經過整理，很快就會忘記。講者強調：<strong>「唯有把過程紀錄下來（寫文章、做簡報、建網頁），知識才會真正內化成你的能力」</strong>，這也是面對下一次未知挑戰時最強大的底氣。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-slate-800/80 py-10 text-center text-slate-500 text-sm">
+        <p class="font-tech tracking-wider text-slate-400 mb-2">DEPLOYED ON GITHUB PAGES // KNOWLEDGE ARCHIVE</p>
+        <p>基於演講內容與個人反思整理 · 實踐「留痕」精神的數位筆記</p>
+    </footer>
+
+    <!-- 互動腳本 -->
+    <script>
+        // 1. 職涯三階段資料與切換邏輯
+        const stageData = {
+            academic: {
+                title: "🎓 學術研究期：專研地科領域，一人多工的練功房",
+                badge: "講求資料的嚴謹與使用",
+                questions: [
+                    "「這筆觀測資料是怎麼取得的？」",
+                    "「資料來源可信嗎？誤差範圍是多少？」",
+                    "「這個自然現象背後的物理機制怎麼解釋？」"
+                ],
+                roleDesc: "在學術界（如大學、研究所），往往由一個人或兩三人的小團隊，包辦從「取得資料 → 資料前處理 → 模型訓練 → 模型評估 → 決策應用」的所有元件。這段時期培養了極為紮實的獨立解決問題能力。"
+            },
+            gov: {
+                title: "🏛️ 政府專案期：公共工程與氣象觀測，重視規範與落地",
+                badge: "期待技術能夠穩定落地",
+                questions: [
+                    "「這個案子要怎麼交付？時程為何？」",
+                    "「系統上線後要怎麼進行驗收？」",
+                    "「所有的產出是否完全符合契約規範？」"
+                ],
+                roleDesc: "在氣象署與空間資訊新創時期，面對的是政府標案與公共工程。除了技術本身，更需要理解契約精神、系統穩定度，以及如何將學術理論轉化為公務體系能實際運作的系統。"
+            },
+            biz: {
+                title: "💼 商業應用期：共享租車與智慧物流，追求商業價值最大化",
+                badge: "必須轉化為實際商業價值",
+                questions: [
+                    "「做這件事能不能幫公司省下營運成本？」",
+                    "「能不能帶來新的商業模式或增加營收？」",
+                    "「這個模型做出來，明天就能上線用嗎？」"
+                ],
+                roleDesc: "進入商業戰場（iRent、永聯物流），同一條資料流程被拆解成極細的專業分工：資料工程師、爬蟲工程師、資料科學家、商業分析師、專案管理師等。技術不再是唯一主角，能解決商業痛點才是王道。"
+            }
+        };
+
+        function switchStage(stageKey) {
+            // 更新按鈕樣式
+            document.querySelectorAll('.stage-btn').forEach(btn => {
+                btn.className = "stage-btn px-6 py-3 rounded-xl font-bold text-sm transition border border-slate-700 bg-slate-900/60 text-slate-400 hover:text-white";
+            });
+            const activeBtn = document.getElementById(`tab-${stageKey}`);
+            activeBtn.className = "stage-btn active px-6 py-3 rounded-xl font-bold text-sm transition border border-cyan-400 bg-cyan-500/20 text-cyan-300 shadow-lg shadow-cyan-500/10";
+
+            // 更新內容
+            const data = stageData[stageKey];
+            const contentDiv = document.getElementById('stage-content');
+            contentDiv.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <h3 class="text-2xl font-bold text-white">${data.title}</h3>
+                    <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-xs font-bold">${data.badge}</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-slate-800">
+                        <div class="text-xs font-tech text-cyan-400 uppercase tracking-wider mb-3">Client's Key Questions // 客戶最常問</div>
+                        <ul class="space-y-2.5 text-slate-200 font-medium">
+                            ${data.questions.map(q => `<li class="flex items-start gap-2"><span class="text-cyan-400">❯</span><span>${q}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <div class="text-xs font-tech text-purple-400 uppercase tracking-wider mb-2">Role & Workflow // 職能與工作型態</div>
+                        <p class="text-slate-300 text-sm leading-relaxed">${data.roleDesc}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 初始化顯示第一階段
+        switchStage('academic');
+
+        // 2. 互動投票邏輯
+        const pollStats = [
+            { label: "1. 接需求 (溝通與定義問題)", percent: 42, highlight: true },
+            { label: "2. 清洗資料 (整理雜亂數據)", percent: 38, highlight: true },
+            { label: "3. 看自動化排程 (系統維運)", percent: 7, highlight: false },
+            { label: "4. 寫程式 (建模與演算法)", percent: 8, highlight: false },
+            { label: "5. 畫圖表 (視覺化呈現)", percent: 5, highlight: false }
+        ];
+
+        function votePoll(selectedIndex) {
+            // 標記選中的按鈕
+            document.querySelectorAll('.poll-btn').forEach((btn, idx) => {
+                if (idx === selectedIndex) {
+                    btn.classList.add('border-cyan-400', 'bg-cyan-950/40');
+                } else {
+                    btn.classList.remove('border-cyan-400', 'bg-cyan-950/40');
+                }
+            });
+
+            // 顯示結果區
+            const resultDiv = document.getElementById('poll-result');
+            resultDiv.classList.remove('hidden');
+
+            // 渲染長條圖
+            const barsContainer = document.getElementById('poll-bars');
+            barsContainer.innerHTML = pollStats.map((item, idx) => `
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="${item.highlight ? 'text-cyan-300 font-bold' : 'text-slate-400'}">
+                            ${item.label} ${idx === selectedIndex ? '(你的選擇)' : ''}
+                        </span>
+                        <span class="font-tech text-slate-300">${item.percent}%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                        <div class="bar-fill h-2.5 rounded-full ${item.highlight ? 'bg-gradient-to-r from-cyan-400 to-purple-500' : 'bg-slate-600'}" style="width: 0%" data-target="${item.percent}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // 觸發動畫
+            setTimeout(() => {
+                document.querySelectorAll('.bar-fill').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-target');
+                });
+            }, 50);
+        }
+
+        // 3. AI 工具箱切換邏輯
+        const toolDetails = {
+            notion: {
+                title: "Notion — 打造專案進度與知識庫",
+                desc: "在 AI 協作流程中，用於記錄提案發想、追蹤專案目前走到哪一步，並將每次的經驗沉澱為可重複使用的知識庫（落實「留痕」精神）。"
+            },
+            figma: {
+                title: "Figma — 快速建構 UI/UX 介面原型",
+                desc: "即使不是專業前端設計師，也能結合 AI 輔助快速拉出系統介面草圖，讓抽象的空間資料視覺化概念具體呈現。"
+            },
+            gamma: {
+                title: "Gamma / Canva — 高效生成視覺簡報",
+                desc: "將整理好的結構化筆記與分析數據，快速轉化為具有設計感的簡報與圖表，大幅縮短向客戶或主管提案的準備時間。"
+            },
+            claude: {
+                title: "Claude / Codex — 全時段程式開發與架構師",
+                desc: "講者主力使用的工作模型！從協助撰寫路徑最佳化演算法、前端網頁開發，到制定專案 SOP 與邏輯審查，是實現「一人團隊」的核心引擎。"
+            },
+            gemini: {
+                title: "Gemini — 個人疑難雜症與跨界靈感庫",
+                desc: "適合用來進行初期的議題研究、發想跨領域點子，或是解決日常生活與學習上的各種疑難雜症。"
+            }
+        };
+
+        function showToolInfo(toolKey) {
+            document.querySelectorAll('.tool-card').forEach(card => {
+                card.classList.remove('border-cyan-400', 'bg-cyan-950/20');
+            });
+            event.currentTarget.classList.add('border-cyan-400', 'bg-cyan-950/20');
+
+            document.getElementById('tool-title').innerText = toolDetails[toolKey].title;
+            document.getElementById('tool-desc').innerText = toolDetails[toolKey].desc;
+        }
+
+        // 4. 手風琴展開/收合邏輯
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(`icon-${id}`);
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.innerText = '−';
+            } else {
+                content.classList.add('hidden');
+                icon.innerText = '+';
+            }
+        }
+    </script>
+</body>
+</html>
